@@ -2,6 +2,8 @@
 
 let estadoAtual = null;
 let eventosLigados = false;
+// Data usada no último render; serve para detectar a virada do dia.
+let dataRenderizada = null;
 
 function porId(id) {
   return document.getElementById(id);
@@ -105,6 +107,16 @@ function ligarEventos() {
       fecharFormulario();
     }
   });
+
+  // Se o dia virou com a aba aberta, redesenha ao voltar o foco/visibilidade.
+  const verificarViradaDeDia = () => {
+    if (!estadoAtual) return;
+    if (hojeLocal() !== dataRenderizada) renderizarTudo(estadoAtual);
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") verificarViradaDeDia();
+  });
+  window.addEventListener("focus", verificarViradaDeDia);
 }
 
 function montarCartaoHabito(habito, hojeStr) {
@@ -144,6 +156,11 @@ function montarCartaoHabito(habito, hojeStr) {
   }
 
   btnCheckin.addEventListener("click", () => {
+    // Não marca no dia novo com o cartão do dia anterior; só atualiza a tela.
+    if (hojeLocal() !== hojeStr) {
+      renderizarTudo(estadoAtual);
+      return;
+    }
     const novoEstado = alternarCheckin(estadoAtual, habito.id, hojeLocal());
     if (novoEstado === estadoAtual) return;
     estadoAtual = novoEstado;
@@ -178,6 +195,7 @@ function renderizarTudo(estado) {
   }
 
   const hojeStr = hojeLocal();
+  dataRenderizada = hojeStr;
   const habitos = Array.isArray(estado.habitos) ? estado.habitos : [];
 
   // Painel superior: nível, barra e texto de XP.
