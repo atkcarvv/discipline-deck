@@ -8,98 +8,125 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Painel superior: nível, XP e resumo do dia -->
-    <header class="painel-topo" aria-label="Resumo de progresso">
-      <div class="painel-topo__cabecalho">
-        <div class="marca">
-          <span class="marca__tag">MVP</span>
-          <h1 class="marca__titulo">Discipline Deck</h1>
-        </div>
-        <button id="btn-novo-habito" type="button" class="btn btn-ouro">
-          + Novo hábito
-        </button>
+    <!-- Cabeçalho mínimo e ação principal -->
+    <header class="topo-barra" aria-label="Cabeçalho do aplicativo">
+      <div class="marca">
+        <!-- Marca geométrica original inspirada em um deck/cartas em linha -->
+        <svg class="marca__icone" width="22" height="22" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="2" y="3" width="11" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="7" y="1" width="11" height="14" fill="#090909" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="10" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <h1 class="marca__titulo">Discipline Deck</h1>
+        <span class="marca__tag">V0.2</span>
       </div>
 
-      <div class="status-grid">
-        <section class="cartao-nivel" aria-label="Nível atual">
-          <span class="rotulo">Nível</span>
-          <strong id="nivel-atual" class="valor-nivel">1</strong>
-        </section>
-
-        <section class="cartao-xp" aria-label="Progresso de XP">
-          <div class="cartao-xp__topo">
-            <span class="rotulo">Experiência</span>
-            <span id="texto-xp" class="texto-xp">40 / 100 XP</span>
-          </div>
-          <div class="barra-trilha" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
-            <div id="barra-xp" class="barra-xp" style="width: 40%;"></div>
-          </div>
-        </section>
-
-        <section class="cartao-resumo" aria-label="Resumo do dia">
-          <span class="rotulo">Hoje</span>
-          <p id="resumo-dia" class="resumo-dia">0 de 1 hábitos feitos hoje</p>
-        </section>
-      </div>
+      <button id="btn-novo-habito" type="button" class="btn btn-ouro">
+        + Novo hábito
+      </button>
     </header>
 
-    <!-- Lista principal de hábitos -->
     <main class="conteudo-principal">
-      <div class="secao-cabecalho">
-        <h2>Hábitos ativos</h2>
-      </div>
+      <!-- Seção 1: Telemetria / Progresso geral -->
+      <section class="secao-grid" aria-label="Resumo de progresso">
+        <div class="secao-meta">
+          <h2 class="secao-titulo">Telemetria</h2>
+          <p class="secao-desc">Nível atual, XP acumulado no ciclo e execução do dia.</p>
+        </div>
 
-      <section id="lista-habitos" class="lista-habitos" aria-live="polite">
-        <!-- Cartão estático de exemplo para preview visual; será substituído pelo JS -->
-        <article class="habito-card">
-          <div class="habito-topo">
-            <div>
-              <h3 class="habito-nome">Treino</h3>
-              <span class="habito-categoria">Treino</span>
+        <div class="secao-conteudo painel-status">
+          <div class="status-topo">
+            <div class="bloco-nivel">
+              <span class="rotulo-mono">LVL</span>
+              <strong id="nivel-atual" class="valor-nivel">1</strong>
             </div>
-            <span class="habito-streak" title="Sequência de dias ativos">🔥 5 dias</span>
-          </div>
 
-          <div class="habito-progresso">
-            <div class="habito-progresso__topo">
-              <span class="rotulo-pequeno">Meta</span>
-              <span class="habito-meta-texto">5/21</span>
-            </div>
-            <div class="barra-trilha barra-trilha--compacta">
-              <div class="habito-barra-preenchimento" style="width: 24%;"></div>
+            <div class="bloco-resumo">
+              <span class="rotulo-mono">HOJE</span>
+              <p id="resumo-dia" class="resumo-dia">0 de 1 hábitos feitos hoje</p>
             </div>
           </div>
 
-          <div class="habito-acoes">
-            <button type="button" class="btn btn-ouro habito-btn-checkin">
-              Fazer check-in
-            </button>
-            <button type="button" class="btn btn-fantasma habito-btn-apagar">
-              Apagar
-            </button>
+          <div class="bloco-xp" aria-label="Progresso de XP">
+            <div class="xp-cabecalho">
+              <span class="rotulo-mono">XP_BAR</span>
+              <span id="texto-xp" class="texto-xp">40 / 100 XP</span>
+            </div>
+            <!-- Pai direto de #barra-xp mantém role="progressbar" e atributos ARIA -->
+            <div class="barra-trilha barra-trilha--xp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+              <div id="barra-xp" class="barra-xp" style="width: 40%;"></div>
+            </div>
           </div>
-        </article>
+        </div>
+      </section>
+
+      <!-- Seção 2: Lista de hábitos em formato de linhas -->
+      <section class="secao-grid" aria-label="Hábitos ativos">
+        <div class="secao-meta">
+          <h2 class="secao-titulo">Hábitos ativos</h2>
+          <p class="secao-desc">Check-in diário, sequência em dias ativos e meta de ciclo.</p>
+        </div>
+
+        <div class="secao-conteudo">
+          <div class="tabela-cabecalho" aria-hidden="true">
+            <span>HÁBITO</span>
+            <span>META</span>
+            <span>STREAK</span>
+            <span>AÇÕES</span>
+          </div>
+
+          <section id="lista-habitos" class="lista-habitos" aria-live="polite">
+            <!-- Cartão estático de exemplo; o JS substitui ao renderizar -->
+            <article class="habito-card">
+              <div class="habito-identidade">
+                <h3 class="habito-nome">Treino</h3>
+                <span class="habito-categoria">Treino</span>
+              </div>
+
+              <div class="habito-progresso">
+                <div class="barra-trilha">
+                  <div class="habito-barra-preenchimento" style="width: 24%;"></div>
+                </div>
+                <span class="habito-meta-texto">5/21</span>
+              </div>
+
+              <span class="habito-streak" title="Sequência de dias ativos">5 DIAS</span>
+
+              <div class="habito-acoes">
+                <button type="button" class="btn btn-ouro habito-btn-checkin" aria-pressed="false">
+                  Fazer check-in
+                </button>
+                <button type="button" class="btn btn-fantasma habito-btn-apagar">
+                  Apagar
+                </button>
+              </div>
+            </article>
+          </section>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- Modal/painel escondido por padrão; exibido ao adicionar classe .aberto -->
+  <!-- Modal / bloco de terminal para criar hábito -->
   <div class="modal-backdrop" aria-hidden="true">
     <form id="form-habito" class="form-habito" novalidate>
       <div class="form-habito__topo">
-        <h2>Novo hábito</h2>
+        <div>
+          <span class="rotulo-mono">STDIN // NOVO_REGISTRO</span>
+          <h2>Novo hábito</h2>
+        </div>
         <button type="button" class="btn-fechar" aria-label="Fechar formulário">✕</button>
       </div>
 
       <div class="campo">
         <label for="campo-nome">Nome do hábito</label>
-        <input id="campo-nome" name="nome" type="text" placeholder="Ex.: Treino" required>
+        <input id="campo-nome" name="nome" type="text" maxlength="40" placeholder="Ex.: Treino" required>
       </div>
 
       <div class="campo-grid">
         <div class="campo">
           <label for="campo-categoria">Categoria</label>
-          <input id="campo-categoria" name="categoria" type="text" placeholder="Ex.: Treino" required>
+          <input id="campo-categoria" name="categoria" type="text" maxlength="20" placeholder="Ex.: Treino" required>
         </div>
 
         <div class="campo">
@@ -111,13 +138,13 @@
       <fieldset class="campo dias-fieldset">
         <legend>Dias ativos da semana</legend>
         <div class="dias-lista">
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="0"> Dom</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="1" checked> Seg</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="2" checked> Ter</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="3" checked> Qua</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="4" checked> Qui</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="5" checked> Sex</label>
-          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="6"> Sáb</label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="0"><span>Dom</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="1" checked><span>Seg</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="2" checked><span>Ter</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="3" checked><span>Qua</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="4" checked><span>Qui</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="5" checked><span>Sex</span></label>
+          <label class="dia-chip"><input type="checkbox" name="diasAtivos" value="6"><span>Sáb</span></label>
         </div>
       </fieldset>
 
@@ -128,26 +155,22 @@
     </form>
   </div>
 
-  <!-- Modelo de cartão usado pelo ui.js -->
+  <!-- Modelo clonado pelo ui.js -->
   <template id="tpl-habito">
     <article class="habito-card">
-      <div class="habito-topo">
-        <div>
-          <h3 class="habito-nome"></h3>
-          <span class="habito-categoria"></span>
-        </div>
-        <span class="habito-streak"></span>
+      <div class="habito-identidade">
+        <h3 class="habito-nome"></h3>
+        <span class="habito-categoria"></span>
       </div>
 
       <div class="habito-progresso">
-        <div class="habito-progresso__topo">
-          <span class="rotulo-pequeno">Meta</span>
-          <span class="habito-meta-texto"></span>
-        </div>
-        <div class="barra-trilha barra-trilha--compacta">
+        <div class="barra-trilha">
           <div class="habito-barra-preenchimento"></div>
         </div>
+        <span class="habito-meta-texto"></span>
       </div>
+
+      <span class="habito-streak"></span>
 
       <div class="habito-acoes">
         <button type="button" class="btn btn-ouro habito-btn-checkin">Check-in</button>
