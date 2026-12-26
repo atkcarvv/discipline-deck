@@ -129,8 +129,10 @@ function montarCartaoHabito(habito, hojeStr) {
   cartao.querySelector(".habito-categoria").textContent = habito.categoria;
 
   const streak = calcularStreak(habito, hojeStr);
-  cartao.querySelector(".habito-streak").textContent =
-    `🔥 ${streak} ${streak === 1 ? "dia" : "dias"}`;
+  const elStreak = cartao.querySelector(".habito-streak");
+  elStreak.textContent = `${streak} ${streak === 1 ? "dia" : "dias"}`;
+  // Marca streak zerada para o CSS apagar o destaque.
+  elStreak.setAttribute("data-vazia", streak === 0 ? "true" : "false");
 
   const progresso = progressoMeta(habito);
   const concluida = progresso.meta > 0 && progresso.feitos >= progresso.meta;
