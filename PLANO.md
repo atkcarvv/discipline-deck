@@ -114,6 +114,13 @@ O HTML precisa ter estes elementos, com estes `id`. O JavaScript os usa para des
 
 Visual: paleta roxo e dourado (inspirada nos Lakers), modo escuro, destaque dourado para XP e nível, layout que funciona em celular e em desktop.
 
+## 6b. Contrato adicional (HTML e JS)
+- Classes usadas pelo ui.js além da seção 6: .habito-card (raiz do template), .modal-backdrop (ancestral de #form-habito; recebe a classe .aberto e o aria-hidden), .btn-fechar e .btn-cancelar (dentro do form) e .lista-vazia (parágrafo exibido quando não há hábitos).
+- O pai de #barra-xp tem role="progressbar" e o JS atualiza o aria-valuenow dele.
+- .habito-btn-checkin tem os estados disabled (dia de descanso) e aria-pressed.
+- .habito-streak recebe data-vazia="true" quando a streak é 0.
+- Fontes locais na pasta fonts/ (JetBrains Mono e Bebas Neue).
+
 ## 7. Etapas e responsáveis
 
 | Etapa | O que | Quem |
