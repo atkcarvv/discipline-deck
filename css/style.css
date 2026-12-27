@@ -27,6 +27,7 @@
 
   --ouro: #fdb927;
   --ouro-hachura: #c98f12;
+  --ouro-hachura-meta: #e0aa22;
   --ouro-tint: rgba(253, 185, 39, 0.06);
   --ouro-flash: rgba(253, 185, 39, 0.22);
   --ouro-brilho: rgba(253, 185, 39, 0.07);
@@ -70,6 +71,14 @@
     var(--ouro) 4px,
     var(--ouro-hachura) 4px,
     var(--ouro-hachura) 8px
+  );
+  /* Hachura de meta com menor contraste para recuar em relação à barra de XP */
+  --hachura-meta: repeating-linear-gradient(
+    -45deg,
+    var(--ouro),
+    var(--ouro) 4px,
+    var(--ouro-hachura-meta) 4px,
+    var(--ouro-hachura-meta) 8px
   );
 }
 
@@ -360,6 +369,20 @@ body::before {
   background: var(--hachura-ouro);
   background-size: 11.31px 11.31px;
   border-radius: 0;
+}
+
+.habito-barra-preenchimento {
+  background: var(--hachura-meta);
+  background-size: 11.31px 11.31px;
+}
+
+/* Meta concluída: preenchimento dourado sólido e listras paradas */
+.habito-card--concluida .habito-barra-preenchimento,
+.habito-card:has(.habito-meta-texto[data-concluida="true"]) .habito-barra-preenchimento,
+.habito-barra-preenchimento[style*="width: 100%"],
+.habito-barra-preenchimento[style*="width:100%"] {
+  background: var(--ouro);
+  animation: none;
 }
 
 /* Cabeçalho de colunas da lista de hábitos */
@@ -752,6 +775,16 @@ body::before {
     animation: xp-listras 2s linear infinite;
   }
 
+  /* Listras da meta: só movem quando há largura maior que 0% e não estão concluídas */
+  .habito-barra-preenchimento:not([style*="width: 0%"]):not([style*="width:0%"]):not([style*="width: 100%"]):not([style*="width:100%"]) {
+    animation: meta-listras 3s linear infinite;
+  }
+
+  .habito-card--concluida .habito-barra-preenchimento,
+  .habito-card:has(.habito-meta-texto[data-concluida="true"]) .habito-barra-preenchimento {
+    animation: none;
+  }
+
   /* 2. Entrada escalonada da página (sem animar .habito-card) */
   .topo-barra {
     animation: entrada-bloco 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -769,16 +802,16 @@ body::before {
     animation-delay: 200ms;
   }
 
-  /* 3. Título "DISCIPLINE DECK": wipe com clip-path + cursor retangular */
+  /* 3. Título "DISCIPLINE DECK": wipe de 1100ms + cursor que pisca após o término */
   .marca__titulo-texto {
-    animation: titulo-wipe 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: titulo-wipe 2200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .marca__cursor {
     display: block;
     animation:
-      cursor-avanca 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
-      cursor-pisca 420ms steps(1, end) 700ms 3 forwards;
+      cursor-avanca 2200ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+      cursor-pisca 420ms steps(1, end) 1100ms 3 forwards;
   }
 
   /* 4. Halo atrás do ícone do logo (blur estático; anima só opacity) */
@@ -820,6 +853,15 @@ body::before {
 
 /* Keyframes */
 @keyframes xp-listras {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 22.62px 0;
+  }
+}
+
+@keyframes meta-listras {
   from {
     background-position: 0 0;
   }
