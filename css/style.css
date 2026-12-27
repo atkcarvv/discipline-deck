@@ -27,6 +27,8 @@
 
   --ouro: #fdb927;
   --ouro-hachura: #c98f12;
+  --ouro-tint: rgba(253, 185, 39, 0.06);
+  --ouro-flash: rgba(253, 185, 39, 0.22);
   --ouro-brilho: rgba(253, 185, 39, 0.07);
   --ouro-brilho-suave: rgba(253, 185, 39, 0.025);
 
@@ -46,7 +48,7 @@
   --inativo-texto: #7a7a7a;
 
   --raio: 2px;
-  --transicao: 160ms ease;
+  --transicao-hover: 140ms ease;
 
   /* Colunas compartilhadas entre cabeçalho e linhas da lista de hábitos */
   --grid-habito-desktop: minmax(0, 1fr) 260px 128px 256px;
@@ -150,12 +152,38 @@ body::before {
   min-width: 0;
 }
 
+/* Container do ícone com halo dourado estático atrás (blur fixo, sem animar) */
+.marca__logo-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marca__logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: var(--ouro);
+  filter: blur(10px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .marca__icone {
+  position: relative;
+  z-index: 1;
   color: var(--ouro);
   flex-shrink: 0;
 }
 
 .marca__titulo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   margin: 0;
   font-family: var(--fonte-display);
   font-size: 2.35rem;
@@ -165,6 +193,22 @@ body::before {
   line-height: 1;
   color: var(--texto);
   overflow-wrap: anywhere;
+}
+
+.marca__titulo-texto {
+  display: inline-block;
+}
+
+/* Cursor retangular dourado escondido por padrão (aparece apenas na animação de entrada) */
+.marca__cursor {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0.06em;
+  width: 0.3em;
+  height: 0.82em;
+  background-color: var(--ouro);
+  pointer-events: none;
 }
 
 .marca__tag {
@@ -250,7 +294,7 @@ body::before {
 
 /* Número do nível como principal destaque visual */
 .valor-nivel {
-  display: block;
+  display: inline-block;
   font-family: var(--fonte-display);
   font-size: 6rem;
   font-weight: 400;
@@ -258,6 +302,7 @@ body::before {
   letter-spacing: 0.04em;
   color: var(--ouro);
   margin-top: 6px;
+  transform-origin: left center;
 }
 
 .bloco-resumo {
@@ -313,8 +358,8 @@ body::before {
   height: 100%;
   width: 0%;
   background: var(--hachura-ouro);
+  background-size: 11.31px 11.31px;
   border-radius: 0;
-  transition: width var(--transicao);
 }
 
 /* Cabeçalho de colunas da lista de hábitos */
@@ -353,10 +398,10 @@ body::before {
   gap: 16px 24px;
   align-items: center;
   padding: 26px 8px;
+  border-left: 3px solid transparent;
   border-bottom: 1px solid var(--borda-roxa-linha);
-  background: transparent;
+  background-color: transparent;
   max-width: 100%;
-  transition: background-color var(--transicao);
 }
 
 /* Impede qualquer filho do grid de estourar a coluna */
@@ -366,6 +411,12 @@ body::before {
 
 .habito-card:hover {
   background-color: var(--roxo-hover);
+}
+
+/* Linha de hábito já feito hoje: barra lateral dourada de 3px e tint leve */
+.habito-card:has(.habito-btn-checkin[aria-pressed="true"]) {
+  border-left-color: var(--ouro);
+  background-color: var(--ouro-tint);
 }
 
 .habito-identidade {
@@ -472,7 +523,6 @@ body::before {
   letter-spacing: 0.1em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
 }
 
 .btn-ouro {
@@ -482,7 +532,7 @@ body::before {
 }
 
 .btn-ouro:hover:not(:disabled) {
-  background-color: var(--bg-fundo);
+  background-color: var(--ouro-tint);
   border-color: var(--ouro);
   color: var(--ouro);
 }
@@ -585,12 +635,12 @@ body::before {
   font-size: 1rem;
   padding: 4px 8px;
   cursor: pointer;
-  transition: color var(--transicao), border-color var(--transicao);
 }
 
 .btn-fechar:hover {
   color: var(--texto);
   border-color: var(--borda-roxa);
+  background-color: var(--roxo-hover);
 }
 
 .campo {
@@ -619,7 +669,6 @@ body::before {
   padding: 11px 12px;
   font-family: var(--fonte-mono);
   font-size: 0.95rem;
-  transition: border-color var(--transicao);
 }
 
 .campo input:focus {
@@ -660,7 +709,6 @@ body::before {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: border-color var(--transicao), color var(--transicao), background-color var(--transicao);
 }
 
 .dia-chip input {
@@ -692,6 +740,163 @@ body::before {
 :focus-visible {
   outline: 2px solid var(--ouro);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ANIMAÇÕES E MICRO-INTERAÇÕES (respeita prefers-reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Barra de XP: largura suave + listras douradas em movimento discreto */
+  #barra-xp {
+    transition: width 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: xp-listras 2s linear infinite;
+  }
+
+  /* 2. Entrada escalonada da página (sem animar .habito-card) */
+  .topo-barra {
+    animation: entrada-bloco 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: 0ms;
+  }
+
+  .secao-telemetria {
+    animation: entrada-bloco 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: 100ms;
+  }
+
+  .secao-meta--habitos,
+  .tabela-cabecalho {
+    animation: entrada-bloco 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: 200ms;
+  }
+
+  /* 3. Título "DISCIPLINE DECK": wipe com clip-path + cursor retangular */
+  .marca__titulo-texto {
+    animation: titulo-wipe 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .marca__cursor {
+    display: block;
+    animation:
+      cursor-avanca 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+      cursor-pisca 420ms steps(1, end) 700ms 3 forwards;
+  }
+
+  /* 4. Halo atrás do ícone do logo (blur estático; anima só opacity) */
+  .marca__logo-wrap::before {
+    animation: halo-pulsa 4s ease-in-out infinite;
+  }
+
+  /* 5. Hover e transições de estado */
+  .btn,
+  .btn-fechar,
+  .dia-chip,
+  .campo input {
+    transition:
+      background-color var(--transicao-hover),
+      border-color var(--transicao-hover),
+      color var(--transicao-hover);
+  }
+
+  .habito-card {
+    transition:
+      background-color var(--transicao-hover),
+      border-left-color 220ms ease;
+  }
+
+  /* PARTE B — classes prontas para o JS usar na próxima rodada */
+  .habito-card.entrando {
+    animation: entrada-bloco 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .habito-card.recem-feito {
+    animation: flash-feito 700ms ease-out forwards;
+  }
+
+  #nivel-atual.subiu-de-nivel {
+    animation: nivel-pulso 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+}
+
+/* Keyframes */
+@keyframes xp-listras {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 22.62px 0;
+  }
+}
+
+@keyframes entrada-bloco {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titulo-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cursor-avanca {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes cursor-pisca {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes halo-pulsa {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes flash-feito {
+  from {
+    background-color: var(--ouro-flash);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes nivel-pulso {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(253, 185, 39, 0);
+  }
+  40% {
+    transform: scale(1.12);
+    text-shadow: 0 0 18px rgba(253, 185, 39, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(253, 185, 39, 0);
+  }
 }
 
 /* Telas intermediárias: ajusta colunas fixas antes do empilhamento */
@@ -790,14 +995,5 @@ body::before {
 
   .btn {
     white-space: normal;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }

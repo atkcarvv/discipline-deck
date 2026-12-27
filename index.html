@@ -11,13 +11,19 @@
     <!-- Cabeçalho mínimo e ação principal -->
     <header class="topo-barra" aria-label="Cabeçalho do aplicativo">
       <div class="marca">
-        <!-- Marca geométrica original inspirada em um deck/cartas em linha -->
-        <svg class="marca__icone" width="22" height="22" viewBox="0 0 20 20" aria-hidden="true">
-          <rect x="2" y="3" width="11" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <rect x="7" y="1" width="11" height="14" fill="#090909" stroke="currentColor" stroke-width="1.5"/>
-          <line x1="10" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-        <h1 class="marca__titulo">Discipline Deck</h1>
+        <!-- Halo dourado estático com opacidade oscilando atrás do ícone -->
+        <span class="marca__logo-wrap" aria-hidden="true">
+          <svg class="marca__icone" width="22" height="22" viewBox="0 0 20 20">
+            <rect x="2" y="3" width="11" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="7" y="1" width="11" height="14" fill="#090909" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="10" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <!-- Título com wipe via clip-path e cursor retangular dourado -->
+        <h1 class="marca__titulo">
+          <span class="marca__titulo-texto">Discipline Deck</span>
+          <span class="marca__cursor" aria-hidden="true"></span>
+        </h1>
         <span class="marca__tag">V0.2</span>
       </div>
 
@@ -28,7 +34,7 @@
 
     <main class="conteudo-principal">
       <!-- Seção 1: Telemetria / Progresso geral -->
-      <section class="secao-grid" aria-label="Resumo de progresso">
+      <section class="secao-grid secao-telemetria" aria-label="Resumo de progresso">
         <div class="secao-meta">
           <h2 class="secao-titulo">Telemetria</h2>
           <p class="secao-desc">Nível atual, XP acumulado no ciclo e execução do dia.</p>
@@ -61,8 +67,8 @@
       </section>
 
       <!-- Seção 2: Lista de hábitos em formato de linhas -->
-      <section class="secao-grid" aria-label="Hábitos ativos">
-        <div class="secao-meta">
+      <section class="secao-grid secao-habitos" aria-label="Hábitos ativos">
+        <div class="secao-meta secao-meta--habitos">
           <h2 class="secao-titulo">Hábitos ativos</h2>
           <p class="secao-desc">Check-in diário, sequência em dias ativos e meta de ciclo.</p>
         </div>
