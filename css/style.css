@@ -15,16 +15,36 @@
   font-display: swap;
 }
 
-/* Tokens visuais: terminal preto, cinzas neutros e destaque dourado único */
+/* Tokens visuais: preto (75%), dourado Lakers (15%) e roxo Lakers (10%) */
 :root {
   --bg-fundo: #090909;
-  --bg-terminal: #141414;
+  --bg-terminal: #120d19;
+  --bg-backdrop: rgba(9, 9, 9, 0.84);
   --borda: #2a2a2a;
   --borda-linha: #1f1f1f;
+  --borda-roxa: #5f348d;
+  --borda-roxa-linha: #311d4a;
+
   --ouro: #fdb927;
+  --ouro-hachura: #c98f12;
+  --ouro-brilho: rgba(253, 185, 39, 0.07);
+  --ouro-brilho-suave: rgba(253, 185, 39, 0.025);
+
+  --roxo: #552583;
+  --roxo-claro: #a97be0;
+  --roxo-trilha-base: #1a1226;
+  --roxo-trilha-listra: #241934;
+  --roxo-hover: rgba(85, 37, 131, 0.14);
+  --roxo-brilho: rgba(85, 37, 131, 0.16);
+  --roxo-brilho-suave: rgba(85, 37, 131, 0.05);
+  --roxo-selecao: rgba(85, 37, 131, 0.65);
+
   --texto: #e8e8e8;
   --texto-suave: #8f8f8f;
   --texto-medio: #b5b5b5;
+  --inativo-bg: #2a2a2a;
+  --inativo-texto: #7a7a7a;
+
   --raio: 2px;
   --transicao: 160ms ease;
 
@@ -34,20 +54,20 @@
   --fonte-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --fonte-display: "Bebas Neue", var(--fonte-mono);
 
-  /* Trilha hachurada cinza escura e preenchimento dourado hachurado */
+  /* Trilha vazia recuada em roxo bem escuro e preenchimento dourado hachurado */
   --hachura-vazia: repeating-linear-gradient(
     -45deg,
-    #141414,
-    #141414 4px,
-    #2a2a2a 4px,
-    #2a2a2a 8px
+    var(--roxo-trilha-base),
+    var(--roxo-trilha-base) 4px,
+    var(--roxo-trilha-listra) 4px,
+    var(--roxo-trilha-listra) 8px
   );
   --hachura-ouro: repeating-linear-gradient(
     -45deg,
     var(--ouro),
     var(--ouro) 4px,
-    #c98f12 4px,
-    #c98f12 8px
+    var(--ouro-hachura) 4px,
+    var(--ouro-hachura) 8px
   );
 }
 
@@ -55,6 +75,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--roxo-selecao);
+  color: var(--texto);
 }
 
 html {
@@ -76,19 +101,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Brilho radial dourado sutil no canto superior esquerdo */
+/* Brilhos radiais sutis: dourado no canto superior esquerdo, roxo no canto inferior direito */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(
-    circle at 0% 0%,
-    rgba(253, 185, 39, 0.07) 0%,
-    rgba(253, 185, 39, 0.025) 28%,
-    transparent 58%
-  );
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      var(--ouro-brilho) 0%,
+      var(--ouro-brilho-suave) 28%,
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      var(--roxo-brilho) 0%,
+      var(--roxo-brilho-suave) 30%,
+      transparent 58%
+    );
 }
 
 .app-shell {
@@ -108,7 +140,7 @@ body::before {
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 32px;
-  border-bottom: 1px solid var(--borda-linha);
+  border-bottom: 1px solid var(--borda-roxa-linha);
 }
 
 .marca {
@@ -139,8 +171,8 @@ body::before {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--texto-suave);
-  border: 1px solid var(--borda);
+  color: var(--roxo-claro);
+  border: 1px solid var(--borda-roxa);
   border-radius: var(--raio);
   padding: 3px 7px;
   flex-shrink: 0;
@@ -186,8 +218,8 @@ body::before {
 
 /* Telemetria / XP */
 .painel-status {
-  border-top: 1px solid var(--borda);
-  border-bottom: 1px solid var(--borda);
+  border-top: 1px solid var(--borda-roxa);
+  border-bottom: 1px solid var(--borda-roxa-linha);
   padding: 32px 0;
   display: flex;
   flex-direction: column;
@@ -267,7 +299,7 @@ body::before {
   width: 100%;
   height: 11px;
   background: var(--hachura-vazia);
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-roxa-linha);
   border-radius: var(--raio);
   overflow: hidden;
 }
@@ -292,7 +324,7 @@ body::before {
   gap: 16px 24px;
   align-items: center;
   padding: 0 0 14px;
-  border-bottom: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda-roxa);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -320,8 +352,8 @@ body::before {
   grid-template-columns: var(--grid-habito-desktop);
   gap: 16px 24px;
   align-items: center;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--borda-linha);
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--borda-roxa-linha);
   background: transparent;
   max-width: 100%;
   transition: background-color var(--transicao);
@@ -333,7 +365,7 @@ body::before {
 }
 
 .habito-card:hover {
-  background-color: rgba(253, 185, 39, 0.02);
+  background-color: var(--roxo-hover);
 }
 
 .habito-identidade {
@@ -356,7 +388,7 @@ body::before {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--texto-suave);
+  color: var(--roxo-claro);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -388,7 +420,7 @@ body::before {
   max-width: 100%;
   padding: 4px 8px;
   background-color: var(--ouro);
-  color: #090909;
+  color: var(--bg-fundo);
   border-radius: var(--raio);
   font-size: 0.75rem;
   font-weight: 700;
@@ -399,14 +431,14 @@ body::before {
 }
 
 .habito-streak[data-vazia="true"] {
-  background-color: #2a2a2a;
-  color: #7a7a7a;
+  background-color: var(--inativo-bg);
+  color: var(--inativo-texto);
 }
 
 .habito-meta-texto[data-concluida="true"],
 .habito-card--concluida .habito-meta-texto {
   background-color: var(--ouro);
-  color: #090909;
+  color: var(--bg-fundo);
   padding: 3px 7px;
   border-radius: var(--raio);
   font-weight: 700;
@@ -446,22 +478,23 @@ body::before {
 .btn-ouro {
   background-color: var(--ouro);
   border-color: var(--ouro);
-  color: #090909;
+  color: var(--bg-fundo);
 }
 
 .btn-ouro:hover:not(:disabled) {
-  background-color: #090909;
+  background-color: var(--bg-fundo);
   border-color: var(--ouro);
   color: var(--ouro);
 }
 
 .btn-fantasma {
-  border-color: var(--borda);
-  color: var(--texto-medio);
+  border-color: var(--borda-roxa);
+  color: var(--roxo-claro);
 }
 
 .btn-fantasma:hover:not(:disabled) {
-  border-color: var(--texto);
+  background-color: var(--roxo-hover);
+  border-color: var(--roxo-claro);
   color: var(--texto);
 }
 
@@ -474,7 +507,7 @@ body::before {
 
 .habito-btn-checkin[aria-pressed="true"]:hover:not(:disabled) {
   background-color: var(--ouro);
-  color: #090909;
+  color: var(--bg-fundo);
 }
 
 .btn:disabled,
@@ -489,20 +522,20 @@ body::before {
 .lista-vazia {
   margin: 0;
   padding: 36px 0;
-  border-bottom: 1px solid var(--borda-linha);
+  border-bottom: 1px solid var(--borda-roxa-linha);
   color: var(--texto-suave);
   font-size: 0.95rem;
   overflow-wrap: anywhere;
 }
 
-/* Modal / bloco de terminal */
+/* Modal / bloco de terminal com fundo roxo bem escuro */
 .modal-backdrop {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 30;
   padding: 20px;
-  background-color: rgba(0, 0, 0, 0.82);
+  background-color: var(--bg-backdrop);
   align-items: center;
   justify-content: center;
   overflow-y: auto;
@@ -516,7 +549,7 @@ body::before {
   width: 100%;
   max-width: 520px;
   background-color: var(--bg-terminal);
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-roxa);
   border-radius: var(--raio);
   padding: 28px;
   display: flex;
@@ -530,7 +563,7 @@ body::before {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--borda-linha);
+  border-bottom: 1px solid var(--borda-roxa-linha);
 }
 
 .form-habito__topo h2 {
@@ -547,7 +580,7 @@ body::before {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--raio);
-  color: var(--texto-suave);
+  color: var(--roxo-claro);
   font-family: var(--fonte-mono);
   font-size: 1rem;
   padding: 4px 8px;
@@ -557,7 +590,7 @@ body::before {
 
 .btn-fechar:hover {
   color: var(--texto);
-  border-color: var(--borda);
+  border-color: var(--borda-roxa);
 }
 
 .campo {
@@ -581,7 +614,7 @@ body::before {
   min-width: 0;
   background-color: var(--bg-fundo);
   color: var(--texto);
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-roxa);
   border-radius: var(--raio);
   padding: 11px 12px;
   font-family: var(--fonte-mono);
@@ -603,7 +636,7 @@ body::before {
 .dias-fieldset {
   margin: 0;
   padding: 14px;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-roxa-linha);
   border-radius: var(--raio);
   min-width: 0;
 }
@@ -619,7 +652,7 @@ body::before {
   position: relative;
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-roxa);
   border-radius: var(--raio);
   background-color: var(--bg-fundo);
   color: var(--texto-medio);
@@ -644,7 +677,7 @@ body::before {
 .dia-chip:has(input:checked) {
   background-color: var(--ouro);
   border-color: var(--ouro);
-  color: #090909;
+  color: var(--bg-fundo);
   font-weight: 700;
 }
 
@@ -655,7 +688,7 @@ body::before {
   padding-top: 6px;
 }
 
-/* Foco acessível */
+/* Foco acessível em dourado */
 :focus-visible {
   outline: 2px solid var(--ouro);
   outline-offset: 2px;
